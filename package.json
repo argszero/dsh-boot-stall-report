@@ -1,0 +1,55 @@
+{
+  "name": "@argszero/dsh-boot-stall-report",
+  "version": "0.1.0",
+  "description": "Names the plugin that holds up boot: times each plugin's activation and reports the slow ones, the failures, and the plugins that never became active.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "boot",
+    "diagnostics"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/report.test.mjs test/helpers.test.mjs"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0-alpha.3 <4.3.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-boot-stall-report.git"
+  }
+}

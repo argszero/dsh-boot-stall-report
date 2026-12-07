@@ -1,0 +1,28 @@
+# The @argszero/dsh-boot-stall-report bundle patch.
+#
+# Mount this bundle EARLY in the profile: a plugin can only time the fibers
+# created after it is mounted, so a report bundle placed first covers the
+# whole boot and one placed last covers almost nothing. `dsh plugin` appends a
+# bundle to `dsh.profile.bundles`; move this entry to the front of that list.
+#
+# With no config it times every plugin activation, and once boot settles it
+# logs the activations slower than 200 ms, the plugins that failed to load, and
+# the plugins that never became active.
+#
+# Tune via a profile layer if desired:
+#
+#   - set:
+#       - id: boot-stall-report
+#         config:
+#           stallMs: 200        # report activations at or above this; 0 reports all
+#           settleQuietMs: 2000 # report once no plugin transitioned for this long
+#           maxWaitMs: 60000    # report at the latest this long after mount
+#           top: 5              # how many slow activations to name
+#           includePending: true # also name plugins that never became active
+#           mode: report         # report (default) | off
+#
+# `mode: off` registers no listener and starts no timer.
+
+- insert:
+    - id: boot-stall-report
+      name: '@argszero/dsh-boot-stall-report'
